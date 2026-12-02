@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ -d .venv-ha ]] || { echo "Run scripts/setup first." >&2; exit 1; }
+.venv-ha/bin/ruff format .
+.venv-ha/bin/ruff check . --fix

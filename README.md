@@ -61,7 +61,8 @@ LICENSE
 README.md
 docs/REVERSE_ENGINEERING.md     # tracked RE notes
 custom_components/zte_kids/     # HA integration (Marketplace installs this)
-scripts/                        # setup + develop only
+scripts/                        # setup, develop, lint, test
+bin/release                     # tag-based release (maintainers)
 tests/manual/                   # API probe / smoke (not HA tooling)
 reverse_engineering/            # local APK/jadx/old CLIs (ignored except README)
 config/configuration.yaml.example
@@ -73,12 +74,13 @@ Not in git (see `.gitignore`): everything under `reverse_engineering/` except it
 
 ## Local development
 
-Needs **Python 3.14+** for current Home Assistant pins in `requirements_dev.txt`.
+Needs [uv](https://docs.astral.sh/uv/) (`brew install uv`); it creates the Python 3.14 venvs. Python 3.14 is required for current Home Assistant pins in `requirements_dev.txt`.
 
 ```bash
 cp .env.example .env   # fill NUBIA_EMAIL / NUBIA_PASSWORD
-scripts/setup          # .venv-ha + HA install
+scripts/setup          # .venv-ha (HA + ruff) via uv
 scripts/develop        # HA on http://127.0.0.1:8123
+scripts/lint           # ruff format + check
 ```
 
 Onboard and add **ZTE Kids** in the UI. Manual API/integration checks: [`tests/manual/`](tests/manual/).
@@ -90,9 +92,7 @@ MIT — see [LICENSE](LICENSE).
 ## Tests
 
 ```bash
-python3.14 -m venv .venv-test
-.venv-test/bin/pip install -r requirements_test.txt
-.venv-test/bin/pytest
+scripts/test           # creates .venv-test on first run, then runs pytest
 ```
 
 `pytest-homeassistant-custom-component` can lag the newest HA release, so tests may run on the previous HA version.
