@@ -38,6 +38,7 @@ def build_sign_string(params: dict[str, Any], sign_secret_suffix: str) -> str:
 
 
 def sha256_hex(s: str) -> str:
+    """Return the hex SHA-256 digest of a string."""
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
@@ -46,7 +47,8 @@ def signed_guard_params(
     *,
     region: str,
 ) -> dict[str, str]:
-    """Sign body fields. Return only sign, timestamp, nonce, and appKey.
+    """
+    Sign body fields. Return only sign, timestamp, nonce, and appKey.
 
     Those four belong on the query string. The signed fields stay in the body.
     """

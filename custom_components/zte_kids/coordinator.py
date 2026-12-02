@@ -5,10 +5,9 @@ from __future__ import annotations
 import asyncio
 from datetime import timedelta
 from time import monotonic
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -24,13 +23,18 @@ from .const import (
     DOMAIN,
     LOGGER,
 )
-from .data import ZteKidsConfigEntry
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+
+    from .data import ZteKidsConfigEntry
 
 _LOCATION_MS_THRESHOLD = 1_000_000_000_000
 
 
 def location_fix_epoch(device: dict[str, Any]) -> float | None:
-    """Unix seconds for lastLocation.timestamp.
+    """
+    Unix seconds for lastLocation.timestamp.
 
     Values with 13 digits (above 1e12) are milliseconds.
     """
@@ -40,7 +44,7 @@ def location_fix_epoch(device: dict[str, Any]) -> float | None:
         return None
     try:
         ts = float(raw)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
     if ts > _LOCATION_MS_THRESHOLD:
         ts /= 1000.0
@@ -99,7 +103,8 @@ class ZteKidsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any
         return ZteKidsClient.devices_by_imei(related)
 
     async def async_request_fresh_location(self, imei: str) -> None:
-        """Ask one watch for a fix, then poll until its timestamp moves.
+        """
+        Ask one watch for a fix, then poll until its timestamp moves.
 
         Gives up after about 24 seconds. An unchanged timestamp is a warning,
         not a failure. The watch may be offline or slow.
@@ -113,9 +118,7 @@ class ZteKidsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any
             after = location_fix_epoch((self.data or {}).get(imei) or {})
             if after is not None and after != before:
                 return
-        LOGGER.warning(
-            "Location refresh for %s: timestamp unchanged", imei
-        )
+        LOGGER.warning("Location refresh for %s: timestamp unchanged", imei)
 
     async def _async_request_location(self, imei: str) -> None:
         """POST location/last, re-login once on an invalid token."""
@@ -123,9 +126,7 @@ class ZteKidsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any
         try:
             await self.client.async_request_location(imei)
         except ZteKidsAuthError as err:
-            LOGGER.warning(
-                "Token invalid during location refresh (%s); re-login", err
-            )
+            LOGGER.warning("Token invalid during location refresh (%s); re-login", err)
             try:
                 await self._async_relogin(stale)
                 await self.client.async_request_location(imei)
@@ -137,7 +138,8 @@ class ZteKidsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any
             raise UpdateFailed(err) from err
 
     async def _async_relogin(self, stale_token: str | None = None) -> None:
-        """Login with stored credentials and persist new session.
+        """
+        Login with stored credentials and persist new session.
 
         Serialized. When another caller already replaced the token that failed
         (``stale_token``), the new token is reused instead of logging in again.

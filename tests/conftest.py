@@ -53,7 +53,7 @@ def _enable_custom_integrations(enable_custom_integrations):
 
 @pytest.fixture
 def mock_entry() -> MockConfigEntry:
-    """A config entry with stored credentials."""
+    """Return a config entry with stored credentials."""
     return MockConfigEntry(
         domain=DOMAIN,
         unique_id="open-1",

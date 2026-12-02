@@ -35,9 +35,7 @@ class ZteKidsRefreshLocationButton(ZteKidsEntity, ButtonEntity):
     _attr_translation_key = "refresh_location"
     _attr_icon = "mdi:crosshairs-gps"
 
-    def __init__(
-        self, coordinator: ZteKidsDataUpdateCoordinator, imei: str
-    ) -> None:
+    def __init__(self, coordinator: ZteKidsDataUpdateCoordinator, imei: str) -> None:
         """Initialize."""
         super().__init__(coordinator, imei)
         self._attr_unique_id = f"{imei}_refresh_location"

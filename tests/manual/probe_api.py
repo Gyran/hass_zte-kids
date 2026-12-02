@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Manual check: login + related-device via integration client (no Home Assistant).
+"""
+Manual check: login + related-device via integration client (no Home Assistant).
 
   .venv-ha/bin/python tests/manual/probe_api.py
 

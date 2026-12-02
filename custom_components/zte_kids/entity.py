@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -12,6 +11,8 @@ from .const import ATTRIBUTION, DOMAIN, MANUFACTURER
 from .coordinator import ZteKidsDataUpdateCoordinator
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from homeassistant.helpers.entity import Entity
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 

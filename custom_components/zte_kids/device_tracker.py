@@ -30,7 +30,7 @@ def _as_float(value: Any) -> float | None:
         return None
     try:
         return float(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 
@@ -40,9 +40,7 @@ class ZteKidsTracker(ZteKidsEntity, TrackerEntity):
     # Entity name = device name (typical device_tracker).
     _attr_name = None
 
-    def __init__(
-        self, coordinator: ZteKidsDataUpdateCoordinator, imei: str
-    ) -> None:
+    def __init__(self, coordinator: ZteKidsDataUpdateCoordinator, imei: str) -> None:
         """Initialize tracker."""
         super().__init__(coordinator, imei)
         self._attr_unique_id = f"{imei}_tracker"

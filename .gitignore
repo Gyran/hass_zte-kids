@@ -4,8 +4,7 @@
 !.env.example
 
 # Python
-.venv/
-.venv-ha/
+.venv*/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -18,17 +17,8 @@ build/
 .pytest_cache/
 
 # Local Home Assistant config runtime (keep *.yaml.example tracked)
-config/.storage/
-config/.cache/
-config/.HA_VERSION
-config/home-assistant.log*
-config/home-assistant_v2.db*
-config/deps/
-config/tts/
-config/blueprints/
-config/.ha_run.lock
-config/custom_components
-config/configuration.yaml
+config/*
+!config/configuration.yaml.example
 
 # Reverse-engineering workspace (apk, jadx, old CLIs, Bruno, …)
 # Keep only reverse_engineering/README.md in git.
@@ -38,4 +28,3 @@ config/configuration.yaml
 # OS
 .DS_Store
 Thumbs.db
-.venv-test/

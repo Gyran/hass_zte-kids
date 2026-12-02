@@ -1,23 +1,11 @@
 #!/usr/bin/env bash
+# Run Home Assistant with this integration on http://localhost:8123
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-if [[ ! -d .venv-ha ]]; then
-  echo "Run scripts/setup first." >&2
-  exit 1
-fi
-
+[[ -d .venv-ha ]] || { echo "Run scripts/setup first." >&2; exit 1; }
 # shellcheck disable=SC1091
 source .venv-ha/bin/activate
-
 mkdir -p config
-if [[ ! -e config/custom_components ]]; then
-  ln -sfn ../custom_components config/custom_components
-fi
-
-if [[ ! -f config/.storage/core.config_entries ]]; then
-  hass --config "${PWD}/config" --script ensure_config
-fi
-
-export PYTHONPATH="${PYTHONPATH:-}:${PWD}/custom_components"
+[[ -e config/custom_components ]] || ln -sfn ../custom_components config/custom_components
+[[ -f config/.storage/core.config_entries ]] || hass --config "${PWD}/config" --script ensure_config
 exec hass --config "${PWD}/config" --debug

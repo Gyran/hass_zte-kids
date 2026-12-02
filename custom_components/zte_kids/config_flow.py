@@ -34,8 +34,7 @@ from .const import (
 )
 
 REGION_OPTIONS = [
-    selector.SelectOptionDict(value=key, label=key)
-    for key in REGION_KEYS
+    selector.SelectOptionDict(value=key, label=key) for key in REGION_KEYS
 ]
 
 
@@ -142,7 +141,8 @@ class ZteKidsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_reauth(
-        self, entry_data: dict[str, Any]
+        self,
+        entry_data: dict[str, Any],  # noqa: ARG002
     ) -> config_entries.ConfigFlowResult:
         """Handle reauth when credentials fail."""
         return await self.async_step_reauth_confirm()
@@ -150,7 +150,8 @@ class ZteKidsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
-        """Dialog to re-enter password.
+        """
+        Dialog to re-enter password.
 
         Updates entry data and reloads the entry. No update listener is
         registered, so token refreshes elsewhere never trigger a reload.
@@ -172,9 +173,7 @@ class ZteKidsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except ZteKidsAuthError as err:
                     LOGGER.warning("Reauth failed: %s", err)
-                    errors["base"] = (
-                        "password_format" if err.code == 1022 else "auth"
-                    )
+                    errors["base"] = "password_format" if err.code == 1022 else "auth"
                 except ZteKidsError as err:
                     LOGGER.error("Reauth connection error: %s", err)
                     errors["base"] = "connection"
@@ -210,7 +209,7 @@ class ZteKidsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(
-        config_entry: config_entries.ConfigEntry,
+        config_entry: config_entries.ConfigEntry,  # noqa: ARG004
     ) -> ZteKidsOptionsFlow:
         """Return options flow."""
         return ZteKidsOptionsFlow()

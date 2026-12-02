@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from homeassistant import config_entries
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
-from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.zte_kids.api import ZteKidsAuthError
 from custom_components.zte_kids.const import CONF_REGION, CONF_SCAN_INTERVAL, DOMAIN
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 USER = {
     CONF_EMAIL: "parent@example.com",
@@ -22,9 +26,7 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, mock_api) -> None:
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], USER
-    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], USER)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"]["accesstoken"] == "token-1"
 
@@ -44,9 +46,7 @@ async def test_user_flow_auth_error(hass: HomeAssistant, mock_api) -> None:
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], USER
-    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], USER)
     assert result["errors"] == {"base": "auth"}
 
 
@@ -55,9 +55,7 @@ async def test_user_flow_no_devices(hass: HomeAssistant, mock_api) -> None:
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], USER
-    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], USER)
     assert result["errors"] == {"base": "no_devices"}
 
 
