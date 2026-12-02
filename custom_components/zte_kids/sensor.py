@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.sensor import (
@@ -18,6 +17,8 @@ from .coordinator import location_fix_epoch
 from .entity import ZteKidsEntity, setup_per_watch
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -79,7 +80,7 @@ class ZteKidsBatterySensor(ZteKidsEntity, SensorEntity):
             return None
         try:
             return int(percent)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return None
 
     @property

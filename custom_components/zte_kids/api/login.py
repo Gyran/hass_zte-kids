@@ -17,7 +17,7 @@ from .signing import build_sign_string, encrypt_password_plain, sha256_hex
 DEFAULT_MOBILE_TYPE = "Generic;Device;Android;14"
 
 
-async def async_login(
+async def async_login(  # noqa: PLR0913
     login_name: str,
     password: str,
     *,
@@ -25,7 +25,7 @@ async def async_login(
     region: str = "international",
     mobile_type: str = DEFAULT_MOBILE_TYPE,
     api_base: str | None = None,
-    timeout: float = 30,
+    timeout: float = 30,  # noqa: ASYNC109
 ) -> dict[str, Any]:
     """
     Perform login and return credentials dict.
@@ -60,7 +60,7 @@ async def async_login(
     sign = sha256_hex(build_sign_string(sign_params, keys["sign_secret_suffix"]))
     url = (
         f"{base}/api/account/login?"
-        f"{urlencode({'sign': sign, 'timestamp': ts, 'nonce': nonce, 'appKey': keys['app_key']})}"
+        f"{urlencode({'sign': sign, 'timestamp': ts, 'nonce': nonce, 'appKey': keys['app_key']})}"  # noqa: E501
     )
     # Exact JSON body matters for server; keep separators stable.
     body = json.dumps(body_obj, separators=(",", ":"), ensure_ascii=False)

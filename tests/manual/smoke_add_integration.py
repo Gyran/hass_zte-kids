@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Manual smoke: against an already-running local HA, onboard + add zte_kids.
+"""
+Manual smoke: against an already-running local HA, onboard + add zte_kids.
 
 Not part of normal HA develop scripts. Prefer UI setup; use this only to
 automate a local config-flow check.
@@ -174,7 +175,11 @@ def ensure_auth() -> str:
                 "language": "en",
             },
         )
-        if st not in (200, 201) or not isinstance(resp, dict) or not resp.get("auth_code"):
+        if (
+            st not in (200, 201)
+            or not isinstance(resp, dict)
+            or not resp.get("auth_code")
+        ):
             # Maybe already created
             print("onboarding user response", st, resp)
             return login_password()
@@ -257,7 +262,13 @@ def print_entities(token: str) -> int:
             s.get("state"),
             {
                 k: attrs.get(k)
-                for k in ("latitude", "longitude", "gps_accuracy", "imei", "battery_level")
+                for k in (
+                    "latitude",
+                    "longitude",
+                    "gps_accuracy",
+                    "imei",
+                    "battery_level",
+                )
                 if attrs.get(k) is not None
             },
         )

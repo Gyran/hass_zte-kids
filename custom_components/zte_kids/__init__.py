@@ -38,9 +38,7 @@ PLATFORMS: list[Platform] = [
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
-async def async_setup_entry(
-    hass: HomeAssistant, entry: ZteKidsConfigEntry
-) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: ZteKidsConfigEntry) -> bool:
     """Set up ZTE Kids from a config entry."""
     credentials = {
         "accesstoken": entry.data[CONF_ACCESSTOKEN],
@@ -77,9 +75,7 @@ async def async_remove_config_entry_device(
     )
 
 
-async def async_unload_entry(
-    hass: HomeAssistant, entry: ZteKidsConfigEntry
-) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: ZteKidsConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:

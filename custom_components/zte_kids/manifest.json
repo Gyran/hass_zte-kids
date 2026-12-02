@@ -6,7 +6,9 @@
   "config_flow": true,
   "connectivity": ["cloud"],
   "documentation": "https://github.com/Gyran/hass_zte-kids",
+  "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Gyran/hass_zte-kids/issues",
+  "requirements": [],
   "version": "0.2.1"
 }

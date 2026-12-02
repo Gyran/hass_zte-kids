@@ -18,6 +18,7 @@ from .const import DOMAIN, SERVICE_REFRESH_LOCATION
 if TYPE_CHECKING:
     from .data import ZteKidsConfigEntry
 
+
 def _imei_from_device(device: dr.DeviceEntry | None) -> str | None:
     """Return the watch imei from a device's identifiers."""
     if device is None:
@@ -33,9 +34,7 @@ def _targets_from_call(
 ) -> list[tuple[ZteKidsConfigEntry, str]]:
     """Resolve a service target to loaded (entry, imei) pairs."""
     selection = target_helpers.TargetSelection(call.data)
-    referenced = target_helpers.async_extract_referenced_entity_ids(
-        hass, selection
-    )
+    referenced = target_helpers.async_extract_referenced_entity_ids(hass, selection)
     found: dict[str, ZteKidsConfigEntry] = {}
     ent_reg = er.async_get(hass)
     dev_reg = dr.async_get(hass)
@@ -79,9 +78,7 @@ async def async_handle_refresh_location(call: ServiceCall) -> None:
     """Ask each targeted watch for a fresh fix."""
     targets = _targets_from_call(call.hass, call)
     if not targets:
-        raise ServiceValidationError(
-            "No ZTE Kids watches found for this target"
-        )
+        raise ServiceValidationError("No ZTE Kids watches found for this target")
     results = await asyncio.gather(
         *(
             entry.runtime_data.coordinator.async_request_fresh_location(imei)

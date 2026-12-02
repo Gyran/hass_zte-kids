@@ -23,6 +23,7 @@ class ZteKidsAuthError(ZteKidsError):
     """Authentication / token error (e.g. code 1002, 1022, 1132)."""
 
     def __init__(self, message: str, *, code: int | None = None) -> None:
+        """Store the message and optional API error code."""
         super().__init__(message)
         self.code = code
 
@@ -37,6 +38,7 @@ class ZteKidsClient:
         *,
         timeout: float = 30,
     ) -> None:
+        """Store the session, credentials and request timeout."""
         self._websession = websession
         self._timeout = aiohttp.ClientTimeout(total=timeout)
         self.update_credentials(credentials)
@@ -57,18 +59,22 @@ class ZteKidsClient:
 
     @property
     def openid(self) -> str:
+        """Return the open id."""
         return self._openid
 
     @property
     def accesstoken(self) -> str:
+        """Return the access token."""
         return self._token
 
     @property
     def api_base(self) -> str:
+        """Return the API base URL."""
         return self._base
 
     @property
     def region(self) -> str:
+        """Return the region."""
         return self._region
 
     @property
@@ -104,9 +110,7 @@ class ZteKidsClient:
             raise ZteKidsError(f"{name} unexpected payload: {data}")
         code = data.get("code")
         if code in AUTH_ERROR_CODES:
-            raise ZteKidsAuthError(
-                f"{name} code {code}: {data.get('msg')}", code=code
-            )
+            raise ZteKidsAuthError(f"{name} code {code}: {data.get('msg')}", code=code)
         if code != 0:
             raise ZteKidsError(f"{name} code {code}: {data.get('msg')}")
         return data
@@ -122,7 +126,8 @@ class ZteKidsClient:
         return await self._async_request("GET", "related-device", url)
 
     async def async_request_location(self, imei: str) -> None:
-        """POST getway/devices/{imei}/location/last.
+        """
+        POST getway/devices/{imei}/location/last.
 
         Asks the watch for a fresh fix. code 0 is success even when the body
         has no lat/lon. Coordinates arrive on a later related-device poll.
@@ -134,10 +139,7 @@ class ZteKidsClient:
             "accesstoken": self._token,
         }
         guard = signed_guard_params(body, region=self._region)
-        url = (
-            f"{self._base}/getway/devices/{imei}/location/last?"
-            f"{urlencode(guard)}"
-        )
+        url = f"{self._base}/getway/devices/{imei}/location/last?{urlencode(guard)}"
         await self._async_request("POST", "location/last", url, data=body)
 
     @staticmethod

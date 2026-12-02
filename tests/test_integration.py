@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
@@ -17,6 +17,9 @@ from custom_components.zte_kids.diagnostics import (
 
 from .conftest import IMEI
 
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+
 
 async def _setup(hass: HomeAssistant, entry) -> None:
     entry.add_to_hass(hass)
@@ -24,11 +27,16 @@ async def _setup(hass: HomeAssistant, entry) -> None:
     await hass.async_block_till_done()
 
 
-async def test_setup_creates_entities(hass: HomeAssistant, mock_api, mock_entry) -> None:
+async def test_setup_creates_entities(
+    hass: HomeAssistant, mock_api, mock_entry
+) -> None:
     await _setup(hass, mock_entry)
     assert mock_entry.state is ConfigEntryState.LOADED
     ent_reg = er.async_get(hass)
-    ids = {e.unique_id for e in er.async_entries_for_config_entry(ent_reg, mock_entry.entry_id)}
+    ids = {
+        e.unique_id
+        for e in er.async_entries_for_config_entry(ent_reg, mock_entry.entry_id)
+    }
     assert ids == {
         f"{IMEI}_tracker",
         f"{IMEI}_battery",
@@ -60,7 +68,9 @@ async def test_relogin_does_not_reload_entry(
     assert mock_entry.state is ConfigEntryState.LOADED
 
 
-async def test_refresh_service_by_device(hass: HomeAssistant, mock_api, mock_entry) -> None:
+async def test_refresh_service_by_device(
+    hass: HomeAssistant, mock_api, mock_entry
+) -> None:
     await _setup(hass, mock_entry)
     device = dr.async_get(hass).async_get_device_by_identifier(
         (DOMAIN, IMEI), mock_entry.entry_id

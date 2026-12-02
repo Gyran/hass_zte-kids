@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Manual check: login + related-device via integration client (no Home Assistant).
+"""
+Manual check: login + related-device via integration client (no Home Assistant).
 
   .venv-ha/bin/python tests/manual/probe_api.py
 
@@ -41,7 +42,7 @@ async def _async_main() -> int:
         return 1
 
     sys.path.insert(0, str(ROOT / "custom_components" / "zte_kids"))
-    from api import ZteKidsClient, async_login
+    from api import ZteKidsClient, async_login  # noqa: PLC0415
 
     async with aiohttp.ClientSession() as websession:
         credentials = await async_login(
