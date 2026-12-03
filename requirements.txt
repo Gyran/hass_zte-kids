@@ -1,3 +1,2 @@
-# HA already ships aiohttp + cryptography. Extra deps for local probe scripts only:
-python-dotenv>=1.0.0
-
+# Extra runtime deps of the integration only (mirror manifest.json "requirements").
+# HA already ships aiohttp, voluptuous, cryptography etc. Leave empty if none.

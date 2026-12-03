@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ZTE Kids",
+        "description": "Logga in med samma konto som i föräldraappen ZTE Kids / Nubia Care. Lösenordet måste vara 8–16 tecken.",
+        "data": {
+          "email": "E-post",
+          "password": "Lösenord",
+          "region": "Region",
+          "scan_interval": "Uppdateringsintervall"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentisera ZTE Kids igen",
+        "description": "Inloggningen misslyckades. Ange det aktuella lösenordet för {email}.",
+        "data": {
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "auth": "Fel e-postadress eller lösenord.",
+      "password_format": "Servern godkände inte lösenordets format (använd 8–16 tecken).",
+      "password_length": "Lösenordet måste vara mellan 8 och 16 tecken.",
+      "connection": "Det gick inte att ansluta till ZTE Kids / Nubia Care-API:et.",
+      "no_devices": "Inloggningen lyckades, men inga klockor hittades på kontot.",
+      "unknown": "Oväntat fel."
+    },
+    "abort": {
+      "already_configured": "Det här ZTE Kids-kontot är redan konfigurerat.",
+      "reauth_successful": "Återautentiseringen lyckades."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ för ZTE Kids",
+        "data": {
+          "scan_interval": "Uppdateringsintervall"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh_location": {
+      "name": "Uppdatera position",
+      "description": "Be varje vald klocka om en ny GPS-position. Klockorna uppdateras parallellt. Varje klocka avfrågas i cirka 24 sekunder, eller tills positionens tidsstämpel ändras."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      },
+      "last_fix": {
+        "name": "Senaste position"
+      }
+    },
+    "button": {
+      "refresh_location": {
+        "name": "Uppdatera position"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    }
+  }
+}

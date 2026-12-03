@@ -10,7 +10,7 @@ ignore = [
     "COM812", # incompatible with formatter
     "ISC001", # incompatible with formatter
     "CPY001", # LICENSE covers the repo
-    "EM101",  # inline messages in exceptions are fine for this API client
+    "EM101",  # inline exception messages are fine
     "EM102",
     "TRY003",
     "ARG001", # HA platform async_setup_entry(hass, ...) signature is fixed
@@ -27,5 +27,6 @@ keep-runtime-typing = true
 max-complexity = 25
 
 [lint.per-file-ignores]
-"tests/**" = ["D100", "D103", "INP001", "S101", "SLF001", "PLR2004", "ANN001", "ANN201", "ANN202"]
+"tests/**" = ["D100", "D103", "INP001", "S101", "SLF001", "ANN001", "ANN201", "ANN202"]
+# Only if the repo has manual probe scripts:
 "tests/manual/**" = ["T201", "S310", "BLE001", "S110", "PLW2901", "PLC0415", "D"]
