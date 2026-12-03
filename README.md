@@ -7,7 +7,7 @@ Unofficial [Home Assistant](https://www.home-assistant.io/) custom integration f
 
 > This is reverse-engineered and unsupported. It can break when Nubia changes the API. See [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md).
 
-Needs **Home Assistant 2026.11.1** or newer. That release ships Marketplace and blocks the old HACS custom integration.
+Needs **Home Assistant 2026.11.2** or newer. That release ships Marketplace and blocks the old HACS custom integration.
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Gyran&repository=hass_zte-kids&category=integration)
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=zte_kids)
